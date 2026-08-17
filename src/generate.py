@@ -5,7 +5,7 @@ import logging
 import re
 from typing import List, Optional, Sequence
 
-from src import prompts
+from src import exemplars, prompts
 from src.models import Candidate, ExtractedFacts
 
 log = logging.getLogger(__name__)
@@ -103,3 +103,33 @@ def extract_first_usable(
 
     log.warning("no candidate yielded a usable extraction within %d attempts", max_attempts)
     return None
+
+
+def clean_draft(raw: str) -> str:
+    """Strip the wrappers small models add around a bare post."""
+    text = raw.strip()
+    text = re.sub(r"^```[a-z]*\s*|\s*```$", "", text, flags=re.IGNORECASE)
+    text = re.sub(r"^(?:post|output|here(?:'s| is) the post)\s*:\s*", "", text,
+                  flags=re.IGNORECASE)
+    text = text.strip()
+    if len(text) >= 2 and text[0] == '"' and text[-1] == '"':
+        text = text[1:-1]
+    return "\n".join(line.strip() for line in text.strip().splitlines() if line.strip())
+
+
+def draft(
+    candidate: Candidate, facts: ExtractedFacts, provider, config: dict
+) -> List[str]:
+    """Generate N candidate posts. Volume plus deterministic filtering
+    substitutes for model quality (architecture Stage 5)."""
+    prompt = prompts.load("draft.txt").format(
+        examples=exemplars.render_for_prompt(),
+        facts=json.dumps(facts.__dict__, ensure_ascii=False),
+        arxiv_id=f"arXiv:{candidate.arxiv_id}",
+    )
+    raw_drafts = provider.complete(
+        prompt,
+        temperature=config["llm"]["temperature"],
+        n=config["llm"]["draft_candidates"],
+    )
+    return [clean_draft(d) for d in raw_drafts]

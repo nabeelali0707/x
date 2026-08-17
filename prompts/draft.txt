@@ -1,0 +1,25 @@
+Write one post for a factual research news feed, summarising a preprint.
+
+Follow this structure exactly:
+- Sentence 1: what the authors did, naming the mechanism.
+- Sentence 2: the result, carrying the number from the facts.
+- Sentence 3: one assessment, drawn ONLY from the stated limitation.
+- Final line: the arXiv ID on its own line, as plain text.
+
+Hard rules:
+- Under 280 characters in total.
+- Every number you write must appear in the facts below. Do not invent, convert, round, or estimate any figure.
+- The assessment must restate the given limitation. Do not speculate beyond it.
+- Preprint framing: "a new paper reports", never "researchers have proven".
+- No first person. No links or URLs. No hashtags. No emoji.
+- Never use: game changer, revolutionary, groundbreaking, changes everything, mind-blowing, the future of, huge, exciting.
+- Do not open with the same wording as the examples every time; vary the first clause.
+
+{examples}
+
+Now write the post for these facts.
+
+FACTS: {facts}
+ARXIV_ID: {arxiv_id}
+
+Output the post only — the prose block, then the arXiv ID line. No preamble, no quotation marks, no commentary.
