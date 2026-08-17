@@ -1,0 +1,20 @@
+Extract facts from the research abstract below. Report only what the abstract states. Do not infer, do not estimate, do not add outside knowledge.
+
+ABSTRACT
+{abstract}
+
+Return a single JSON object with exactly these five keys:
+
+{{
+  "method": "what the authors actually built or changed, in one clause",
+  "headline_number": "the primary quantitative claim, copied verbatim including its unit (e.g. \"4x speedup\", \"97% accuracy\"), or null if the abstract states no number",
+  "baseline": "what the result was compared against, or null if none is named",
+  "stated_limitation": "a limit, caveat, or untested condition the AUTHORS THEMSELVES state, or null if they state none",
+  "domain": "the research area in two or three words"
+}}
+
+Rules:
+- Use null, not a guess, when the abstract does not supply a field.
+- stated_limitation must be traceable to the abstract's own wording. If the authors claim no limits, return null. Do not invent a limitation.
+- Copy numbers exactly as written. Do not convert or round them.
+- Output the JSON object only. No commentary, no markdown fences.
