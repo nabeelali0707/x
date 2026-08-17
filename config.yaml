@@ -1,0 +1,47 @@
+arxiv:
+  categories: [cs.AI, cs.LG, cs.CL, cs.CV, quant-ph]
+  max_results: 50
+  request_timeout_seconds: 15
+  inter_request_sleep_seconds: 3
+
+selection:
+  heuristic_top_n: 10
+  min_abstract_length: 400
+  survey_title_patterns:
+    - "\\bsurvey\\b"
+    - "\\breview\\b"
+    - "\\bposition paper\\b"
+    - "\\ba (systematic|comprehensive) (review|survey)\\b"
+
+llm:
+  provider: groq            # groq | ollama
+  model: llama-3.1-8b-instant
+  ollama_model: llama3.1:8b
+  temperature: 0.75
+  draft_candidates: 5
+  extract_max_retries: 2
+  select_max_retries: 2
+  null_limitation_max_attempts: 5
+
+validation:
+  max_length: 280
+  similarity_threshold: 0.9
+  embedding_model: all-MiniLM-L6-v2
+  recent_embeddings_n: 30
+  banned_phrases:
+    - game changer
+    - revolutionary
+    - groundbreaking
+    - changes everything
+    - mind-blowing
+    - the future of
+    - huge
+    - exciting
+
+publish:
+  enabled: false            # Phase 0 kill switch
+  require_approval: true    # Phase 1 gate
+  media_endpoint: v1_1      # v2 media upload still rolling out
+
+telegram:
+  approval_timeout_seconds: 1800
