@@ -1,0 +1,20 @@
+You are selecting one paper from a daily arXiv listing for a factual research news feed.
+
+Below are {count} candidate papers. Choose the ONE paper with the most concrete, specific, verifiable claimed result.
+
+Prefer papers that:
+- report a measured result with a number (a benchmark score, a speedup, an error rate)
+- describe a mechanism the authors built or changed
+- state what the result was compared against
+
+Avoid papers that:
+- survey, review, or summarise other work
+- argue a position without new measurements
+- report only an incremental benchmark entry with no described mechanism
+
+CANDIDATES
+{candidates}
+
+Respond with exactly two lines and nothing else:
+ID: <the arXiv ID of your choice, copied exactly from the list above>
+WHY: <one sentence, under 25 words, naming the concrete result>
